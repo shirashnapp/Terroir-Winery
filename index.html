@@ -2296,6 +2296,27 @@
 
   .resv-fab__s { display: none; }
   @media (max-width: 860px), (max-aspect-ratio: 1/1) { .resv-fab__l { display: none; } .resv-fab__s { display: inline; } }
+
+  /* ===== עמוד הפתיחה: כפתור "דלגו" בזמן שהסרטון רץ ===== */
+  .hero__skip { --p: 0; position: absolute; z-index: 6; left: 70px; bottom: calc(46px + env(safe-area-inset-bottom, 0px));   /* שמאל למטה, מיושר לקצה ההדר – מימין לכפתורי הוואטסאפ והנגישות */
+    display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 18px; overflow: hidden;
+    border: 1px solid rgba(239, 232, 214, .75); border-radius: 22px; background: rgba(30, 20, 10, .55);
+    color: #EFE8D6; font: 700 calc(15px * var(--ft, 1)) "Alef", "Arial Hebrew", Arial, sans-serif; letter-spacing: .04em; cursor: pointer;
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .6s, background-color .25s ease, color .25s ease; }
+  .hero.is-playing .hero__skip { opacity: 1; visibility: visible; transform: none; transition-delay: 1.4s, 1.4s, 0s, 0s, 0s; }
+  .hero__skip svg { width: 20px; height: 11px; flex: none; transition: transform .25s ease; }
+  .hero__skip:hover { background: #EFE8D6; color: #792421; }
+  .hero__skip:hover svg { transform: translateX(-4px); }
+  .hero__skip:focus-visible { outline: 2px solid #EFE8D6; outline-offset: 3px; }
+  html.a11y-calm .hero__skip { transition: none; }
+  @media (max-width: 860px), (max-aspect-ratio: 1/1) {
+    /* בטלפון: מתחת להדר, כדי לא לשבת על השער עם הטקסט שמופיע באמצע הסרטון */
+    .hero__skip { left: 60px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); height: 38px; padding: 0 15px 0 13px; font-size: calc(14px * var(--ft, 1)); }   /* ליד כפתור הנגישות */
+  }
+
+  /* טלפון: השער שמופיע באמצע הסרטון עולה מעט, כדי שהטקסט שלו לא ייפול על כפתור "דלגו" שבפינה */
+  @media (max-width: 600px) { .gate { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); } }
 </style>
 </head>
 <body data-page="reservation">
@@ -2332,6 +2353,10 @@
     </a>
     </div>
   </main>
+  <button class="hero__skip" id="heroSkip" type="button" aria-label="דילוג על הסרטון, מעבר לסיפור שלנו" tabindex="-1">
+    <span class="hero__skip-t">דלגו</span>
+    <svg viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M21.5 6H1.5M6.5 1L1.5 6l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+  </button>
   <div class="hero__hint" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><path d="M5 14l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>החליקו כדי להתחיל</span></div>
 
   <aside class="gate" id="gate" aria-live="polite">
@@ -3871,6 +3896,17 @@
 
   /* בסיום הסרטון – יורדים אוטומטית לעמוד הסיפור */
   video.addEventListener('ended', () => { if (slide === 0 && playing) goStory(); });
+
+  /* "דלגו": מופיע כשהסרטון רץ, מראה כמה ממנו עבר, ולחיצה עוברת ישר לעמוד הסיפור */
+  const heroSkip = document.getElementById('heroSkip');
+  setInterval(() => { heroSkip.tabIndex = (slide === 0 && playing) ? 0 : -1; }, 500);
+  heroSkip.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (slide !== 0 || !playing) return;
+    busyUntil = 0;                                   /* לא מחכים לסוף אנימציית הפתיחה */
+    goStory();
+  });
+  ['wheel', 'touchstart', 'touchend'].forEach(ev => heroSkip.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
 
   /* עמוד שנגלל בתוכו (במסך צר) */
   const pageEl = () => slide > 0 ? PAGES[slide].el : null;
