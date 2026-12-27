@@ -1,33 +1,29 @@
 # Terroir
 
-אתר תדמית וליד עבור Terroir - כרם בוטיק וחוויית שולחן אחד. אתר סטטי ב-HTML, CSS ו-JavaScript בלבד, ללא שלב build.
+אתר תדמית ליקב Terroir. אתר סטטי, ללא שלב build.
 
-Brand site for Terroir, a boutique vineyard and single-table dining experience. A static site: plain HTML, CSS and JavaScript, no build step.
+## התחלה במחשב חדש
 
-## מבנה
+1. להתקין [Git](https://git-scm.com/downloads) ואת אפליקציית Claude.
+2. להיכנס עם חשבון GitHub אישי שהוזמן למאגר, ועם חשבון Claude אישי.
+3. לבקש מקלוד: "תוריד למחשב שלי את המאגר" ולצרף את הקישור.
+4. לפתוח את התיקייה ב-Claude Code. הכללים המשותפים נטענים לבד מתוך `CLAUDE.md`.
 
-```
-index.html   - כל האתר: עמודים, סגנונות וסקריפטים
-assets/      - תמונות, סרטון, גופנים (Alef, LimonArak) ומסכות
-```
+## מה לבקש מקלוד
 
-## הרצה מקומית
+- **בתחילת עבודה:** "תמשוך את העדכונים האחרונים מ-main"
+- **לפני משימה:** "תפתח ענף חדש ל..."
+- **בסיום:** "תשמור, תעלה ל-GitHub ותפתח Pull Request"
+- **אחרי שהשותפה אישרה:** "תמזג את ה-Pull Request"
+
+## תצוגה מקומית
 
 ```bash
-python3 -m http.server 8080
-# http://localhost:8080
+node dev-server.js
 ```
 
-פתיחה ישירה של `index.html` בדפדפן עובדת גם כן.
+ואז לפתוח http://localhost:8123
 
 ## פריסה ב-Vercel
 
-1. ב-Vercel: Add New, Project, ובחירת המאגר הזה.
-2. Framework Preset: **Other**. Build Command ו-Output Directory נשארים ריקים.
-3. Root Directory: השורש של המאגר. Deploy.
-
-## הערות
-
-- דף הבית מנגן סרטון (`assets/vineyard-stages.mp4`, כ-3.7MB). בפריסה מומלץ להגיש קבצים סטטיים עם דחיסה וקאש, ש-Vercel עושה כברירת מחדל.
-- שמירת בקשות הזמנה בפועל דורשת חיבור לשירות מייל או לשרת. בקוד יש הגדרה אחת לכך, `RESV_ENDPOINT` ב-`index.html`. כשהיא ריקה, הטופס פותח טיוטת מייל.
-- לפני עלייה לאוויר: להוסיף `canonical`, תמונת שיתוף (`og:image`), ופרטי עסק בנתונים המובנים. הטקסטים המשפטיים הם תבנית וצריכים בדיקה משפטית.
+Framework Preset: **Other**. שדות ה-Build וה-Output נשארים ריקים.
